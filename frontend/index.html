@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChronicleVerify · AI Fact & Evidence Verification</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="badge">TATVA 2026 · TRACK 03 / EVIDENCE</div>
+  <h1>Chronicle<span>Verify</span></h1>
+  <p class="tagline">AI-Powered Digital Fact &amp; Evidence Verification Platform</p>
+  <p class="sub">Claim → Search → Evidence → Comparison → Findings → Report</p>
+</header>
+
+<main class="layout">
+  <!-- LEFT: submit form -->
+  <aside class="left">
+    <section class="card" id="submitCard">
+      <h2>1 · Submit evidence</h2>
+      <form id="form">
+        <label class="drop" id="drop">
+          <input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <div id="dropText">
+            <div class="icon">📷</div>
+            <b>Click or drag an image</b>
+            <small>PNG, JPG, WEBP · max 5 MB · optional</small>
+          </div>
+          <img id="preview" alt="preview" hidden>
+        </label>
+        <button type="button" id="removeImg" class="link" hidden>Remove image</button>
+
+        <label for="claim" class="lbl">Claim or news statement</label>
+        <textarea id="claim" rows="3" maxlength="1500" placeholder="e.g. This photo shows the flooding in Mumbai yesterday that destroyed the old bridge…" required></textarea>
+        <div class="count"><span id="cnt">0</span>/1500</div>
+
+        <button type="submit" id="go" class="primary">🔎 Start investigation</button>
+        <div class="samples">Try:
+          <button type="button" class="chip" data-claim="NASA confirmed that the Moon landing in 1969 was staged in a film studio.">Moon landing</button>
+          <button type="button" class="chip" data-claim="Drinking hot water with lemon cures cancer according to doctors.">Lemon water</button>
+          <button type="button" class="chip" data-claim="The Great Wall of China is visible from space with the naked eye.">Great Wall</button>
+        </div>
+      </form>
+    </section>
+  </aside>
+
+  <!-- RIGHT: investigation / report -->
+  <section class="right">
+    <div class="card placeholder" id="placeholder">
+      <div class="icon">🕵️</div>
+      <b>Your investigation report will appear here</b>
+      <small>Submit a claim (and optionally an image) on the left to begin.</small>
+    </div>
+
+    <section class="card" id="progressCard" hidden>
+      <h2>Investigation in progress</h2>
+      <ol class="steps" id="steps">
+        <li>Analysing claim &amp; image</li>
+        <li>Searching the live web</li>
+        <li>Comparing claim with evidence</li>
+        <li>Generating report</li>
+      </ol>
+    </section>
+
+    <section class="card" id="errorCard" hidden>
+      <h2>⚠ Something went wrong</h2>
+      <p id="errorMsg"></p>
+    </section>
+
+    <section id="report" hidden>
+      <div class="card verdict" id="verdictCard">
+        <div>
+          <div class="vlabel">Result</div>
+          <div class="vtext" id="vText">—</div>
+          <div class="vmean" id="vMean"></div>
+        </div>
+        <div class="conf">
+          <div class="vlabel">Confidence</div>
+          <div class="bar"><div id="bar"></div></div>
+          <b id="confVal">0%</b>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Summary</h2>
+        <p id="summary"></p>
+      </div>
+
+      <div class="card" id="imgCard" hidden>
+        <h2>Image analysis</h2>
+        <p id="imgAnalysis"></p>
+        <small class="note">AI visual description only. Not forensic proof of authenticity.</small>
+      </div>
+
+      <div class="card">
+        <h2>Findings</h2>
+        <ul id="findings" class="findings"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Reasoning</h2>
+        <p id="explanation"></p>
+      </div>
+
+      <div class="card">
+        <h2>Investigation trail</h2>
+        <p><b>Context:</b> <span id="context"></span></p>
+        <p><b>Keywords:</b> <span id="keywords"></span></p>
+        <p><b>Search queries:</b></p>
+        <ul id="queries"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Sources</h2>
+        <ol id="sources" class="sources"></ol>
+      </div>
+
+      <button class="primary" id="again">New investigation</button>
+    </section>
+  </section>
+</main>
+
+<footer>ChronicleVerify · TATVA 2026 · Evidence-based, not just a label. Always double-check important claims.</footer>
+<script src="script.js"></script>
+</body>
+</html>
